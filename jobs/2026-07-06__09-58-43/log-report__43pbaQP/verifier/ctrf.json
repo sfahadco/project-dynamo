@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783312126.666256,
+            "stop": 1783312126.6864836
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.00033138299477286637,
+                "start": 1783312126.678137,
+                "stop": 1783312126.6786425,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.00019657998927868903,
+                "start": 1783312126.6787724,
+                "stop": 1783312126.6790483,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_should_be_six",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003965149953728542,
+                "start": 1783312126.6791463,
+                "stop": 1783312126.6855159,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_should_be_six():\n        \"\"\"Validate that total number of requests count equals 6\"\"\"\n        path = Path(\"/app/report.json\")\n        data = json.loads(path.read_text())\n    \n>       assert data[\"total_requests\"] == 6\nE       assert 12 == 6\n\n/tests/test_outputs.py:18: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_should_be_three",
+                "status": "passed",
+                "duration": 0.00024636999296490103,
+                "start": 1783312126.685654,
+                "stop": 1783312126.6859858,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_should_be_index",
+                "status": "passed",
+                "duration": 0.00020454899640753865,
+                "start": 1783312126.686098,
+                "stop": 1783312126.6863713,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

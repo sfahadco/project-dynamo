@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py ..F..                                           [100%]
+
+=================================== FAILURES ===================================
+______________________ test_total_requests_should_be_six _______________________
+
+    def test_total_requests_should_be_six():
+        """Validate that total number of requests count equals 6"""
+        path = Path("/app/report.json")
+        data = json.loads(path.read_text())
+    
+>       assert data["total_requests"] == 6
+E       assert 12 == 6
+
+/tests/test_outputs.py:18: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+PASSED ../tests/test_outputs.py::test_unique_ips_should_be_three
+PASSED ../tests/test_outputs.py::test_top_path_should_be_index
+FAILED ../tests/test_outputs.py::test_total_requests_should_be_six - assert 1...
+========================= 1 failed, 4 passed in 0.02s ==========================
